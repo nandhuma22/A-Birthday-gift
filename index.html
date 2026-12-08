@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Birthday Surprise 🤍</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh;
+  font-family: Georgia, serif;
+  background: linear-gradient(135deg, #fce4ec, #e8dff5, #dceeff);
+  color: #59445f; text-align: center; overflow-x: hidden;
+}
+.container {
+  min-height: 100vh; display: flex; flex-direction: column;
+  justify-content: center; align-items: center; padding: 25px;
+}
+h1 { font-size: 2.2rem; color: #b76e91; }
+.subtitle { font-size: 1.1rem; margin: 15px; }
+button {
+  background: #d98eae; color: white; border: none;
+  padding: 14px 28px; border-radius: 30px; font-size: 17px;
+  cursor: pointer; margin-top: 20px; box-shadow: 0 5px 15px #c99bb7;
+}
+button:active { transform: scale(0.95); }
+#letter {
+  display: none; background: rgba(255,255,255,0.85);
+  padding: 25px; border-radius: 20px; max-width: 450px; width: 100%;
+  margin-top: 25px; box-shadow: 0 5px 25px #d3b5d5;
+  animation: appear 1s ease; line-height: 1.8;
+}
+#letter h2 { color: #bd7097; }
+.message { font-size: 16px; white-space: normal; }
+.emoji { font-size: 30px; animation: float 2s infinite ease-in-out; }
+.heart {
+  position: fixed; bottom: -30px; animation: rise 5s linear forwards;
+  pointer-events: none; z-index: 10;
+}
+@keyframes appear {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes float { 50% { transform: translateY(-10px); } }
+@keyframes rise {
+  to { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="emoji">🌷✨💗</div>
+  <h1>Happy Birthday Rowdyyy! 🎂</h1>
+  <p class="subtitle">A little surprise for someone special 🤍</p>
+  <p>Ready for your surprise? 🥹</p>
+  <button onclick="openLetter()">Open Your Surprise 💌</button>
+  <div id="letter">
+    <h2>Happy Birthday! 🎂</h2>
+    <div class="message">
+      Hii Rowdyyy! 👋🏻💗<br><br>
+      To my favourite Rowdyy,<br><br>
+      Thank u for coming into my life.
+      Nee en life la recent ha tha vantha
+      but u became the closest person to meee.
+      Don't know how! 😌<br><br>
+      Hope u will stay with me until my last breath. 💓☺️<br><br>
+      Once again, happiest birthday myy Rowdyyy! 💎<br><br>
+      Luv u daaa! 🤍🧿
+    </div>
+    <div class="emoji">💗🧿🌷</div>
+  </div>
+</div>
+<script>
+function openLetter() {
+  document.getElementById("letter").style.display = "block";
+  for (let i = 0; i < 20; i++) setTimeout(createHeart, i * 150);
+}
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = ["💗", "🤍", "💖", "🧿"][Math.floor(Math.random() * 4)];
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = "22px";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 5000);
+}
+</script>
+</body>
+</html>
